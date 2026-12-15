@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - Online Shopping</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f6fa;
+        }
+
+        header {
+            background-color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2874f0;
+        }
+
+        .logo span {
+            color: #ff9800;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #2874f0;
+        }
+
+        .cart {
+            background-color: #2874f0;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin: 25px;
+        }
+
+        .search-box input {
+            width: 50%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 13px 25px;
+            border: none;
+            background-color: #2874f0;
+            color: white;
+            cursor: pointer;
+            border-radius: 0 5px 5px 0;
+        }
+
+
+        .hero {
+            margin: 20px 7%;
+            padding: 65px 40px;
+            background: linear-gradient(120deg, #2874f0, #6c63ff);
+            color: white;
+            border-radius: 12px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero button {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+
+        .section-title {
+            text-align: center;
+            margin: 40px 0 25px;
+            font-size: 28px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 7%;
+        }
+
+        .category {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .category:hover {
+            background-color: #2874f0;
+            color: white;
+        }
+
+        .category h3 {
+            margin-top: 10px;
+        }
+
+        .category .icon {
+            font-size: 35px;
+        }
+
+        /* Products */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 30px 7%;
+        }
+
+        .product {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .product:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .product img {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            padding: 15px;
+        }
+
+        .product h3 {
+            margin: 10px;
+        }
+
+        .price {
+            color: #2874f0;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .old-price {
+            color: gray;
+            text-decoration: line-through;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        .product button {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            margin: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .product button:hover {
+            background-color: #e68900;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #ff4757;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        
+
+        footer {
+            background-color: #172337;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 10px;
+            color: #ccc;
+        }
+
+        
+
+        @media(max-width: 900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .search-box input {
+                width: 70%;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+
+    <header>
+
+        <div class="logo">Shop<span>Ease</span></div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="#footer">Contact</a>
+        </nav>
+
+        <div class="cart">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </div>
+
+    </header>
+
+
+    
+
+    <div class="search-box">
+
+        <input type="text" id="search" placeholder="Search your products...">
+
+        <button onclick="searchProduct()">Search</button>
+
+    </div>
+
+
+    
+
+    <section class="hero">
+
+        <h1>Big Shopping Festival!</h1>
+
+        <p>Get up to 50% OFF on your favourite products.</p>
+
+        <button onclick="document.getElementById('products').scrollIntoView()">
+            Shop Now
+        </button>
+
+    </section>
+
+ 
+
+    <h2 class="section-title" id="categories">Shop By Categories</h2>
+
+    <div class="categories">
+
+        <div class="category" onclick="filterCategory('all')">
+            <div class="icon">🛍️</div>
+            <h3>All</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('electronics')">
+            <div class="icon">📱</div>
+            <h3>Electronics</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('fashion')">
+            <div class="icon">👕</div>
+            <h3>Fashion</h3>
+        </div>
+
+        <div class="category" onclick="filterCategory('accessories')">
+            <div class="icon">⌚</div>
+            <h3>Accessories</h3>
+        </div>
+
+    </div>
+
+
+    
+
+    <h2 class="section-title" id="products">Our Latest Products</h2>
+
+    <div class="products" id="product-list">
+
+    
+
+        <div class="product" data-category="electronics">
+
+            <span class="badge">20% OFF</span>
+
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
+
+            <h3>Wireless Headphones</h3>
+
+            <p class="price">₹1,599 <span class="old-price">₹1,999</span></p>
+
+            <button onclick="addToCart()">Add To Cart</button>
+
+        </div>
+
+
+       
+
+        <div class="product" data-category="electronics">
+
+            <span class="badge">25% OFF</span>
+
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Smart Watch">
+
+            <h3>Smart Watch</h3>
+
+            <p class="price">₹2,999 <span class="old-price">₹3,999</span></p>
+
+            <button onclick="addToCart()">Add To Cart</button>
+
+        </div>
+
+
+     
+
+        <div class="product" data-category="fashion">
+
+            <span class="badge">30% OFF</span>
+
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T-Shirt">
+
+            <h3>Classic T-Shirt</h3>
+
+            <p class="price">₹699 <span class="old-price">₹999</span></p>
+
+            <button onclick="addToCart()">Add To Cart</button>
+
+        </div>
+
+
+       
+
+        <div class="product" data-category="electronics">
+
+            <span class="badge">15% OFF</span>
+
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
+
+            <h3>Sports Shoes</h3>
+
+            <p class="price">₹1,699 <span class="old-price">₹1,999</span></p>
+
+            <button onclick="addToCart()">Add To Cart</button>
+
+        </div>
+
+
+       
+
+        <div class="product" data-category="accessories">
+
+            <span class="badge">20% OFF</span>
+
+            <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500" alt="Watch">
+
+            <h3>Classic Watch</h3>
+
+            <p class="price">₹1,999 <span class="old-price">₹2,499</span></p>
+
+            <button onclick="addToCart()">Add To Cart</button>
+
+        </div>
+
+
+       
+
+        <div class="product" data-category="electronics">
+
+            <span class="badge">10% OFF</span>
+
+            <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500" alt="Television">
+
+            <h3>Smart Television</h3>
+
+            <p class="price">₹24,999 <span class="old-price">₹27,999</span></p>
+
+            <button onclick="addToCart()">Add To Cart</button>
+
+        </div>
+
+
+
+        <div class="product" data-category="fashion">
+
+            <span class="badge">35% OFF</span>
+
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Sneakers">
+
+            <h3>Casual Sneakers</h3>
+
+            <p class="price">₹1,299 <span class="old-price">₹1,999</span></p>
+
+            <button onclick="addToCart()">Add To Cart</button>
+
+        </div>
+
+
+        
+
+        <div class="product" data-category="accessories">
+
+            <span class="badge">20% OFF</span>
+
+            <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=500" alt="Chair">
+
+            <h3>Modern Chair</h3>
+
+            <p class="price">₹3,999 <span class="old-price">₹4,999</span></p>
+
+            <button onclick="addToCart()">Add To Cart</button>
+
+        </div>
+
+    </div>
+
+
+  
+
+    <footer id="footer">
+
+        <h2>ShopEase</h2>
+
+        <p>Your Favourite Online Shopping Destination</p>
+
+        <p>Home | About Us | Contact | Privacy Policy</p>
+
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        let cartCount = 0;
+
+        function addToCart() {
+
+            cartCount++;
+
+            document.getElementById("cart-count").innerText = cartCount;
+
+            alert("Product added to cart successfully!");
+
+        }
+
+
+        function searchProduct() {
+
+            let input = document.getElementById("search").value.toLowerCase();
+
+            let products = document.querySelectorAll(".product");
+
+            products.forEach(function(product) {
+
+                let name = product.querySelector("h3").innerText.toLowerCase();
+
+                if(name.includes(input)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+
+            });
+
+        }
+
+
+        function filterCategory(category) {
+
+            let products = document.querySelectorAll(".product");
+
+            products.forEach(function(product) {
+
+                if(category === "all" || product.dataset.category === category) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
