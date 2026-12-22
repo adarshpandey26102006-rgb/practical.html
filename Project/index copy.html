@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI YUVA SETU | Empowering Youth</title>
+    <link rel="stylesheet" href="./style copy.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo"><span>✳</span> YUVA<span class="purple">SETU</span></a>
+
+    <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#how">How It Works</a>
+    </nav>
+
+    <a href="#join" class="nav-btn">Join Now ↗</a>
+    <button class="menu" onclick="toggleMenu()">☰</button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">✦ TECHNOLOGY FOR SOCIAL GOOD</span>
+
+        <h1>Your Skills.<br>
+            Your Cause.<br>
+            <span>Your Impact.</span>
+        </h1>
+
+        <p>
+            AI YUVA SETU connects passionate young volunteers
+            with meaningful community projects through intelligent
+            AI-powered matchmaking.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#join" class="primary-btn">Find Your Match ↗</a>
+            <a href="#projects" class="secondary-btn">Explore Projects</a>
+        </div>
+
+        <div class="hero-note">✦ Connecting youth with opportunities that matter.</div>
+    </div>
+
+    <div class="hero-art">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+
+        <div class="ai-card">
+            <div class="ai-icon">✳</div>
+            <h2>YUVA SETU</h2>
+            <p>SMART MATCHING ENGINE</p>
+            <div class="line"></div>
+            <span class="match">✦ Purpose Matched</span>
+        </div>
+
+        <div class="floating-card card1">
+            <span>🎯</span>
+            <div><b>Skills meet purpose</b><small>Teaching · Design · Tech</small></div>
+        </div>
+
+        <div class="floating-card card2">
+            <span>🚀</span>
+            <div><b>Smart Matching</b><small>Personalized opportunities</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div><h2 id="volCount">0</h2><p>Volunteers Registered</p></div>
+    <div><h2 id="projectCount">5</h2><p>Community Projects</p></div>
+    <div><h2 id="appCount">0</h2><p>Applications</p></div>
+</section>
+
+<section class="section" id="about">
+    <div class="section-title">
+        <span>ABOUT OUR PLATFORM</span>
+        <h2>One Platform. <b>Endless Impact.</b></h2>
+        <p>We bridge the gap between young talent and organizations
+        working towards a better society.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Matchmaking</h3>
+            <p>Get personalized community project recommendations based on your skills and interests.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🌍</div>
+            <h3>Community Impact</h3>
+            <p>Discover meaningful opportunities to contribute to real-world social initiatives.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🤝</div>
+            <h3>NGO Connection</h3>
+            <p>Connect volunteers with organizations that need their skills and passion.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section projects-section" id="projects">
+    <div class="section-title">
+        <span>EXPLORE OPPORTUNITIES</span>
+        <h2>Find Your <b>Purpose.</b></h2>
+        <p>Discover projects where your contribution can make a difference.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search projects or skills...">
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Education">Education</option>
+            <option value="Environment">Environment</option>
+            <option value="Technology">Technology</option>
+            <option value="Community">Community</option>
+        </select>
+        <button onclick="renderProjects()">Search</button>
+    </div>
+
+    <div class="project-grid" id="projectList"></div>
+</section>
+
+<section class="section how-section" id="how">
+    <div class="section-title">
+        <span>HOW IT WORKS</span>
+        <h2>Your Journey to <b>Impact.</b></h2>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <span>01</span>
+            <h3>Create Profile</h3>
+            <p>Enter your skills, interests, location and availability.</p>
+        </div>
+        <div class="step">
+            <span>02</span>
+            <h3>AI Matchmaking</h3>
+            <p>Our recommendation engine finds projects suited to you.</p>
+        </div>
+        <div class="step">
+            <span>03</span>
+            <h3>Apply & Contribute</h3>
+            <p>Apply to opportunities and start making an impact.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section join-section" id="join">
+    <div class="section-title">
+        <span>START YOUR JOURNEY</span>
+        <h2>Let Purpose Find <b>You.</b></h2>
+        <p>Complete your profile to discover personalized volunteer opportunities.</p>
+    </div>
+
+    <form id="volunteerForm" class="form-card">
+        <div class="form-row">
+            <label>Full Name *
+                <input type="text" id="name" required placeholder="Enter your name">
+            </label>
+            <label>Email *
+                <input type="email" id="email" required placeholder="Enter your email">
+            </label>
+        </div>
+
+        <div class="form-row">
+            <label>City *
+                <input type="text" id="city" required placeholder="Your city">
+            </label>
+            <label>Availability *
+                <select id="availability" required>
+                    <option value="">Select availability</option>
+                    <option value="weekends">Weekends</option>
+                    <option value="weekdays">Weekdays</option>
+                    <option value="evenings">Evenings</option>
+                    <option value="flexible">Flexible</option>
+                </select>
+            </label>
+        </div>
+
+        <label>Skills * (comma separated)
+            <input type="text" id="skills" required placeholder="Teaching, Coding, Design...">
+        </label>
+
+        <label>Interests * (comma separated)
+            <input type="text" id="interests" required placeholder="Education, Environment...">
+        </label>
+
+        <label>Previous Experience
+            <textarea id="experience" placeholder="Tell us about your experience..."></textarea>
+        </label>
+
+        <label>Upload Resume (Optional)
+            <input type="file" id="resume" accept=".pdf,.doc,.docx,.jpg,.png">
+        </label>
+
+        <button type="submit" class="primary-btn full-btn">Find My AI Matches ↗</button>
+        <p class="form-note">Your profile information is saved in this browser demo.</p>
+    </form>
+</section>
+
+<section class="section ngo-section">
+    <div class="ngo-box">
+        <div>
+            <span>FOR NGOs & ORGANIZATIONS</span>
+            <h2>Looking for passionate volunteers?</h2>
+            <p>Post your community project and connect with young changemakers.</p>
+        </div>
+        <button class="primary-btn" onclick="openNGO()">Post a Project ↗</button>
+    </div>
+</section>
+
+<div class="modal" id="ngoModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeNGO()">×</button>
+        <h2>Post a Community Project</h2>
+        <form id="ngoForm">
+            <label>Project Title
+                <input id="ngoTitle" required placeholder="Project name">
+            </label>
+            <label>Organization
+                <input id="ngoOrg" required placeholder="Organization name">
+            </label>
+            <label>Category
+                <select id="ngoCategory">
+                    <option>Education</option>
+                    <option>Environment</option>
+                    <option>Technology</option>
+                    <option>Community</option>
+                </select>
+            </label>
+            <label>City
+                <input id="ngoCity" required placeholder="Location">
+            </label>
+            <label>Required Skills
+                <input id="ngoSkills" required placeholder="Teaching, Design...">
+            </label>
+            <label>Description
+                <textarea id="ngoDescription" required placeholder="Describe the project"></textarea>
+            </label>
+            <button class="primary-btn full-btn">Publish Project</button>
+        </form>
+    </div>
+</div>
+
+<section class="section results-section" id="results" hidden>
+    <div class="section-title">
+        <span>YOUR PERSONALIZED RESULTS</span>
+        <h2>Recommended <b>For You.</b></h2>
+        <p>Projects ranked according to your profile.</p>
+    </div>
+    <div class="project-grid" id="matchList"></div>
+</section>
+
+<footer>
+    <a href="#" class="logo">✳ YUVA<span class="purple">SETU</span></a>
+    <p>Connecting Youth. Empowering Communities.</p>
+    <small>© 2026 AI YUVA SETU. Project Prototype.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
