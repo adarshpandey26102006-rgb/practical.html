@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI YUVA SETU | Empowering Youth</title>
-    <link rel="stylesheet" href="./style copy.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="navbar">
     <a href="#" class="logo"><span>✳</span> YUVA<span class="purple">SETU</span></a>
 
+    <details class="mobile-nav"><summary>☰ Menu</summary><nav class="mobile-links"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#how">How It Works</a><a href="#join">Join Now</a></nav></details>
     <nav id="nav">
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -20,7 +20,7 @@
     </nav>
 
     <a href="#join" class="nav-btn">Join Now ↗</a>
-    <button class="menu" onclick="toggleMenu()">☰</button>
+    
 </header>
 
 <section class="hero" id="home">
@@ -71,9 +71,9 @@
 </section>
 
 <section class="stats">
-    <div><h2 id="volCount">0</h2><p>Volunteers Registered</p></div>
+    <div><h2>—</h2><p>Volunteers Registered</p></div>
     <div><h2 id="projectCount">5</h2><p>Community Projects</p></div>
-    <div><h2 id="appCount">0</h2><p>Applications</p></div>
+    <div><h2>—</h2><p>Applications</p></div>
 </section>
 
 <section class="section" id="about">
@@ -87,8 +87,8 @@
     <div class="feature-grid">
         <div class="feature">
             <div class="feature-icon">🤖</div>
-            <h3>AI Matchmaking</h3>
-            <p>Get personalized community project recommendations based on your skills and interests.</p>
+            <h3>Project Discovery</h3>
+            <p>Explore community projects based on your skills and interests.</p>
         </div>
 
         <div class="feature">
@@ -112,19 +112,13 @@
         <p>Discover projects where your contribution can make a difference.</p>
     </div>
 
-    <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search projects or skills...">
-        <select id="categoryFilter">
-            <option value="All">All Categories</option>
-            <option value="Education">Education</option>
-            <option value="Environment">Environment</option>
-            <option value="Technology">Technology</option>
-            <option value="Community">Community</option>
-        </select>
-        <button onclick="renderProjects()">Search</button>
-    </div>
-
-    <div class="project-grid" id="projectList"></div>
+    <p class="demo-note">Sample community projects</p>
+    <div class="project-grid"><article class="project-card"><span class="match-score">Education</span><h3>Digital Learning Circle</h3><p>Community Tutors</p><p>Help students build confidence with reading and digital skills.</p><p>Skills: Teaching, Communication</p><a class="primary-btn" href="#join">Volunteer</a></article>
+<article class="project-card"><span class="match-score">Environment</span><h3>Green Neighbourhood</h3><p>Urban Green Group</p><p>Support community planting and clean-up activities.</p><p>Skills: Gardening, Teamwork</p><a class="primary-btn" href="#join">Volunteer</a></article>
+<article class="project-card"><span class="match-score">Technology</span><h3>Community Website Studio</h3><p>Youth Collective</p><p>Build simple websites for local community initiatives.</p><p>Skills: Coding, Design</p><a class="primary-btn" href="#join">Volunteer</a></article>
+<article class="project-card"><span class="match-score">Education</span><h3>Creative Workshops</h3><p>Art Circle</p><p>Support creative learning workshops for young people.</p><p>Skills: Design, Teaching</p><a class="primary-btn" href="#join">Volunteer</a></article>
+<article class="project-card"><span class="match-score">Community</span><h3>Food Support Network</h3><p>Neighbour Aid</p><p>Help coordinate community food collection and distribution.</p><p>Skills: Organization, Communication</p><a class="primary-btn" href="#join">Volunteer</a></article>
+</div>
 </section>
 
 <section class="section how-section" id="how">
@@ -137,12 +131,12 @@
         <div class="step">
             <span>01</span>
             <h3>Create Profile</h3>
-            <p>Enter your skills, interests, location and availability.</p>
+            <p>Review your skills, interests, location and availability.</p>
         </div>
         <div class="step">
             <span>02</span>
-            <h3>AI Matchmaking</h3>
-            <p>Our recommendation engine finds projects suited to you.</p>
+            <h3>Project Discovery</h3>
+            <p>Browse the project cards and compare their required skills.</p>
         </div>
         <div class="step">
             <span>03</span>
@@ -159,7 +153,7 @@
         <p>Complete your profile to discover personalized volunteer opportunities.</p>
     </div>
 
-    <form id="volunteerForm" class="form-card">
+    <form id="volunteerForm" class="form-card" action="#join">
         <div class="form-row">
             <label>Full Name *
                 <input type="text" id="name" required placeholder="Enter your name">
@@ -200,8 +194,8 @@
             <input type="file" id="resume" accept=".pdf,.doc,.docx,.jpg,.png">
         </label>
 
-        <button type="submit" class="primary-btn full-btn">Find My AI Matches ↗</button>
-        <p class="form-note">Your profile information is saved in this browser demo.</p>
+        <a class="primary-btn full-btn" href="#projects">Browse Projects ↗</a>
+        <p class="form-note">This static demo does not save or submit your details.</p>
     </form>
 </section>
 
@@ -212,51 +206,11 @@
             <h2>Looking for passionate volunteers?</h2>
             <p>Post your community project and connect with young changemakers.</p>
         </div>
-        <button class="primary-btn" onclick="openNGO()">Post a Project ↗</button>
+        <a class="primary-btn" href="#ngo-info">Project Posting Info ↗</a>
     </div>
 </section>
 
-<div class="modal" id="ngoModal">
-    <div class="modal-box">
-        <button class="close" onclick="closeNGO()">×</button>
-        <h2>Post a Community Project</h2>
-        <form id="ngoForm">
-            <label>Project Title
-                <input id="ngoTitle" required placeholder="Project name">
-            </label>
-            <label>Organization
-                <input id="ngoOrg" required placeholder="Organization name">
-            </label>
-            <label>Category
-                <select id="ngoCategory">
-                    <option>Education</option>
-                    <option>Environment</option>
-                    <option>Technology</option>
-                    <option>Community</option>
-                </select>
-            </label>
-            <label>City
-                <input id="ngoCity" required placeholder="Location">
-            </label>
-            <label>Required Skills
-                <input id="ngoSkills" required placeholder="Teaching, Design...">
-            </label>
-            <label>Description
-                <textarea id="ngoDescription" required placeholder="Describe the project"></textarea>
-            </label>
-            <button class="primary-btn full-btn">Publish Project</button>
-        </form>
-    </div>
-</div>
-
-<section class="section results-section" id="results" hidden>
-    <div class="section-title">
-        <span>YOUR PERSONALIZED RESULTS</span>
-        <h2>Recommended <b>For You.</b></h2>
-        <p>Projects ranked according to your profile.</p>
-    </div>
-    <div class="project-grid" id="matchList"></div>
-</section>
+<section class="section" id="ngo-info"><div class="section-title"><h2>Project Posting Guide</h2><p>Prepare a project title, organization, category, city, required skills and a short description. Publishing requires a backend or an external contact channel.</p></div></section>
 
 <footer>
     <a href="#" class="logo">✳ YUVA<span class="purple">SETU</span></a>
@@ -264,6 +218,6 @@
     <small>© 2026 AI YUVA SETU. Project Prototype.</small>
 </footer>
 
-<script src="script.js"></script>
+
 </body>
 </html>

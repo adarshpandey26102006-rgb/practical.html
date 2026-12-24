@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -815,4 +816,18 @@ footer small {
     .ngo-box h2 {
         font-size: 23px;
     }
+}
+
+[hidden] { display: none !important; }
+.mobile-nav { display: none; }
+.demo-note { margin-bottom: 20px; color: var(--muted); }
+.project-card .primary-btn { display: inline-block; margin-top: 14px; }
+a.full-btn { display: block; text-align: center; }
+body { font-family: 'DM Sans', system-ui, sans-serif; }
+@media (max-width: 600px) {
+  .mobile-nav { display: block; position: relative; }
+  .mobile-nav summary { cursor: pointer; font-weight: 700; list-style: none; }
+  .navbar .mobile-links { display: block; position: absolute; right: 0; top: 28px; background: white; box-shadow: 0 8px 24px #10142d22; padding: 16px; min-width: 150px; border-radius: 10px; }
+  .mobile-links a { display: block; padding: 9px; }
+  .navbar .nav-btn { margin-left: auto; }
 }
