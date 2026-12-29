@@ -1,11 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>E-commerce Navbar</title>
-    <link rel="stylesheet" href="./pa2.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Courses</title>
+  <link rel="stylesheet" href="pa2.css">
 </head>
 <body>
+  <div class="page-container">
+  <header class="home-section">
+    <a class="jump-point" name="home"></a>
+    <h1 class="ada"> Online Course Learn Plateform</h1>
+    <nav class="nav-bar">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
+  <main>
+    <section class="about-section">
+      <a class="jump-point" name="about"></a>
+      <a class="jump-point" name="contact"></a>
+      <h2>Exploring Online Course</h2>
+      <p>We make online learning simple and enjoyable for everyone.</p>
+    </section>
 
+    <section class="courses-section">
+      <a class="jump-point" name="courses"></a>
+    
+      <div class="courses-wrapper">
+        <h2>Our Courses</h2>
+
+        <div class="course-container">
+        <div class="course-box">
+          <div class="course-logos">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5 logo">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3 logo">
+          </div>
+          <h3>HTML and CSS</h3>
+          <div class="course-action"><span class="course-price">₹999</span><button>Enroll Now</button></div>
+        </div>
+
+        <div class="course-box">
+          <div class="course-logos">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-plain.svg" alt="Photoshop logo">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/illustrator/illustrator-plain.svg" alt="Illustrator logo">
+          </div>
+          <h3>Graphic Design</h3>
+          <div class="course-action"><span class="course-price">₹1,499</span><button>Enroll Now</button></div>
+        </div>
+
+        <div class="course-box">
+          <div class="course-logos">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python logo">
+          </div>
+          <h3>Python Basics</h3>
+          <div class="course-action"><span class="course-price">₹1,199</span><button>Enroll Now</button></div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  </div>
 </body>
 </html>
